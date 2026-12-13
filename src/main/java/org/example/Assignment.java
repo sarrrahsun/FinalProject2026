@@ -5,6 +5,7 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 @Getter
 public class Assignment {
     private String assignmentId;
@@ -23,7 +24,7 @@ public class Assignment {
                 count++;
             }
         }
-        return count == 0 ? 0 : sum/count;
+        return count == 0 ? 0 : sum / count;
     }
 
     public void generateRandomScore() {
@@ -56,7 +57,7 @@ public class Assignment {
         return sb.toString();
     }
 
-    public Assignment(String assignmentId, String assignmentName, double weight, List<Integer> scores) {
+    public Assignment(String assignmentName, double weight) {
         this.assignmentId = String.format("A%02d", nextId++);
         this.assignmentName = assignmentName;
         this.weight = weight;

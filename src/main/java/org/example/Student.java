@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 import util.Util;
 
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +32,7 @@ public class Student {
 
         registeredCourses.add(course);
         course.getRegisteredStudents().add(this);
+        course.getFinalScores().add(null);
 
         for (Assignment assignment : course.getAssignments()) {
             assignment.getScores().add(null);
@@ -48,6 +48,7 @@ public class Student {
         registeredCourses.remove(course);
         int index = course.getRegisteredStudents().indexOf(this);
         course.getRegisteredStudents().remove(this);
+        course.getFinalScores().remove(index);
 
         for (Assignment assignment : course.getAssignments()) {
             assignment.getScores().remove(index);
