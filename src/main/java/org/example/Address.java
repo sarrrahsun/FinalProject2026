@@ -17,7 +17,7 @@ public class Address {
     private String postalCode;
 
     public enum Province {
-        AB, BC, MB, NL, NS, ON, PE, DC, SK, QC
+        AB, BC, MB, NL, NS, ON, PE, NB, SK, QC
     }
 
     public static boolean isPostalCodeValid(String postalCode) {
