@@ -4,11 +4,11 @@ public class Util {
 
     public static String toTitleCase(String str) {
         String[] words = str.toLowerCase().split(" ");
-        String result = " ";
+        String result = "";
 
         for (int i = 0; i < words.length; i++) {
             if (!words[i].isEmpty()) {
-                words[i] = words[i].substring(0, 1).toUpperCase() + words[i].substring(1);
+                result += words[i].substring(0,1).toUpperCase() + words[i].substring(1) + " ";
             }
         }
 
