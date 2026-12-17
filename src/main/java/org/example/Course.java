@@ -23,6 +23,10 @@ public class Course {
     private List<Integer> finalScores;
     private static int nextId = 1;
 
+    /**
+     * checks if the assignment weight is valid
+     * @return true if it is, false if it isn't
+     */
     public boolean isAssignmentWeightValid() {
         double sum = 0;
 
@@ -33,10 +37,19 @@ public class Course {
         return sum == 100;
     }
 
+    /**
+     * registers a given student in a course (adds student to course list)
+     * @param student the given student
+     * @return true if student is successfully registered, false if not
+     */
     public boolean registerStudent(Student student) {
         return student.registerCourse(this);
     }
 
+    /**
+     * calculates a students average
+     * @return an array with the student's averages
+     */
     public int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
 
@@ -53,6 +66,12 @@ public class Course {
         return averages;
     }
 
+    /**
+     * adds a given assignment with a given weight to a student
+     * @param assignmentName the given assignment
+     * @param weight the given weight
+     * @return true if added successfully, false if not
+     */
     public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(assignmentName, weight);
 
@@ -64,6 +83,9 @@ public class Course {
         return true;
     }
 
+    /**
+     * generates scores for averages
+     */
     public void generateScores() {
         for (Assignment assignment : assignments) {
             assignment.generateRandomScore();
@@ -76,6 +98,9 @@ public class Course {
         }
     }
 
+    /**
+     * displays a student's course, assignment, name, final score, and average
+     */
     public void displayScores() {
         System.out.printf("Course: %s (%s)\n", courseName, courseId);
 
@@ -106,6 +131,10 @@ public class Course {
         System.out.println();
     }
 
+    /**
+     * returns a simplified string of course fields
+     * @return a simplified string of course fields
+     */
     public String toSimplifiedString() {
         final StringBuilder sb = new StringBuilder("Course{");
         sb.append("courseId='").append(courseId).append('\'');
@@ -145,6 +174,10 @@ public class Course {
         this.finalScores = new ArrayList<>();
     }
 
+    /**
+     * sets given course name to titlecase
+     * @param courseName the given course name
+     */
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
     }

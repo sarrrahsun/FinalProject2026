@@ -14,6 +14,11 @@ public class Department {
     @Getter
     private static int nextId = 1;
 
+    /**
+     * checks if a given department name is valid
+     * @param departmentName the given department name
+     * @return true if it's valid, false if it isn't
+     */
     public static boolean isDepartmentNameValid(String departmentName) {
         if (departmentName == null || departmentName.isEmpty()) {
             return false;
@@ -36,6 +41,10 @@ public class Department {
         }
     }
 
+    /**
+     * sets the given department name to title case
+     * @param departmentName the given department name
+     */
     public void setDepartmentName(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
             this.departmentName = Util.toTitleCase(departmentName);

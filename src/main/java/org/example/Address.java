@@ -20,6 +20,11 @@ public class Address {
         AB, BC, MB, NL, NS, ON, PE, NB, SK, QC
     }
 
+    /**
+     * checks if a given postal code is valid
+     * @param postalCode thr given postal code
+     * @return true if it is, false if it isn't
+     */
     public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode == null || postalCode.length() != 6) {
             return false;
@@ -52,6 +57,10 @@ public class Address {
         }
     }
 
+    /**
+     * sets given postal code to uppercase
+     * @param postalCode given postal code
+     */
     public void setPostalCode(String postalCode) {
         if (isPostalCodeValid(postalCode)) {
             this.postalCode = postalCode.toUpperCase();

@@ -14,6 +14,10 @@ public class Assignment {
     private List<Integer> scores;
     private static int nextId = 1;
 
+    /**
+     * calculates the assignment average
+     * @return the assignment average
+     */
     public double calcAssignmentAvg() {
         double sum = 0;
         int count = 0;
@@ -27,6 +31,9 @@ public class Assignment {
         return count == 0 ? 0 : sum / count;
     }
 
+    /**
+     * generates a random score
+     */
     public void generateRandomScore() {
         Random random = new Random();
 

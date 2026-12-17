@@ -25,6 +25,11 @@ public class Student {
         MALE, FEMALE
     }
 
+    /**
+     * registers the student for a given course
+     * @param course the given course
+     * @return true when the student becomes registered, false if they're already registered
+     */
     public boolean registerCourse(Course course) {
         if (registeredCourses.contains(course)) {
             return false;
@@ -40,6 +45,11 @@ public class Student {
         return true;
     }
 
+    /**
+     * removes a given course from a student's course list
+     * @param course the given course
+     * @return true if the given course is successfully removed, false if the student isn't registered in that course
+     */
     public boolean dropCourse(Course course) {
         if (!registeredCourses.contains(course)) {
             return false;
@@ -65,6 +75,10 @@ public class Student {
         this.registeredCourses = new ArrayList<>();
     }
 
+    /**
+     * returns a simplified string of student fields
+     * @return a simplified string of student fields
+     */
     public String toSimplifiedString() {
         final StringBuilder sb = new StringBuilder("Student{");
         sb.append("studentId='").append(studentId).append('\'');
@@ -97,6 +111,10 @@ public class Student {
         return sb.toString();
     }
 
+    /**
+     * sets the given student name to titlecase
+     * @param studentName the given student name
+     */
     public void setStudentName(String studentName) {
         this.studentName = Util.toTitleCase(studentName);
     }
